@@ -1,18 +1,19 @@
 import withPWAInit from "@ducanh2912/next-pwa";
-
-/** @type {import('next').NextConfig} */
+import type { NextConfig } from "next";
 
 const withPWA = withPWAInit({
-  dest: 'public'
-})
+  dest: "public",
+});
 
-const nextConfig = {
+const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['m.media-amazon.com'],
+    remotePatterns: [
+      { protocol: "https", hostname: "m.media-amazon.com" },
+      { protocol: "https", hostname: "image.tmdb.org" },
+    ],
   },
+  turbopack: {},
 };
 
-export default withPWA({
-  ...nextConfig
-})
+export default withPWA(nextConfig);
